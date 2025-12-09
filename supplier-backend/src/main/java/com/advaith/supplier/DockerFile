@@ -1,0 +1,18 @@
+# 1. Use an official OpenJDK 21 image
+FROM openjdk:21-jdk-slim
+
+# 2. Set working directory inside the box
+WORKDIR /app
+
+# 3. Copy the JAR file from your computer into the box
+# Make sure you ran 'mvn package' first!
+COPY target/supplier-backend.jar app.jar
+
+# 4. Copy the libraries (Helidon puts libs in a separate folder)
+COPY target/libs libs
+
+# 5. Expose the port
+EXPOSE 8080
+
+# 6. Run the server
+CMD ["java", "-jar", "app.jar"]

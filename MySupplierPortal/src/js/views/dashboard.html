@@ -1,0 +1,101 @@
+<div class="oj-hybrid-padding">
+    <div class="oj-flex oj-sm-flex-items-initial oj-sm-justify-content-space-between oj-sm-align-items-center">
+        <h1>Advaith's Supplier Dashboard</h1>
+        <oj-button id="createBtn" on-oj-action="[[openCreateDialog]]" chroming="callToAction">
+            <span slot="startIcon" class="oj-ux-ico-plus"></span>
+            Create Invoice
+        </oj-button>
+    </div>
+
+    <div class="oj-flex oj-sm-flex-items-initial oj-sm-justify-content-space-between">
+        
+        <div class="oj-flex-item oj-sm-12 oj-md-6" style="padding: 10px;">
+            
+            <oj-input-text value="{{filterString}}" 
+                           placeholder="Search Vendor..." 
+                           raw-value-update="on-input" 
+                           clear-icon="always">
+                <div slot="start" class="oj-text-field-start-end-icon oj-ux-ico-search"></div>
+            </oj-input-text>
+            <br>
+
+            <oj-table id='mainTable' 
+                      aria-label='Invoices Table'
+                      data='[[dataProvider]]' 
+                      columns='[
+                          {"headerText": "Vendor", "field": "vendor"},
+                          {"headerText": "Amount", "field": "amount", "template": "amountTemplate", "footerTemplate": "amountFooterTemplate"},
+                          {"headerText": "Status", "field": "status", "template": "statusTemplate"},
+                          {"headerText": "Actions", "id": "action", "template": "actionTemplate"}
+                      ]'
+                      style='width: 100%; height: 350px; border: 1px solid #dfe2e5;'>
+                
+                <template slot="amountTemplate" data-oj-as="cell">
+                    <oj-bind-text value="[[ '$' + cell.data ]]"></oj-bind-text>
+                </template>
+
+                <template slot="amountFooterTemplate">
+                    <div style="font-weight: bold; color: #004d00; text-align: right;">
+                        Total: <oj-bind-text value="[[ $parent.totalSpend ]]"></oj-bind-text>
+                    </div>
+                </template>
+
+                <template slot="statusTemplate" data-oj-as="cell">
+                    <oj-bind-if test="[[ cell.data === 'Paid' ]]">
+                        <span class="oj-badge oj-badge-success">Paid</span>
+                    </oj-bind-if>
+                    <oj-bind-if test="[[ cell.data === 'Pending' ]]">
+                        <span class="oj-badge oj-badge-warning">Pending</span>
+                    </oj-bind-if>
+                    <oj-bind-if test="[[ cell.data === 'Rejected' ]]">
+                        <span class="oj-badge oj-badge-danger">Rejected</span>
+                    </oj-bind-if>
+                </template>
+
+                <template slot="actionTemplate" data-oj-as="cell">
+                    <oj-button display="icons" chroming="borderless" on-oj-action="[[handleEdit]]">
+                        <span slot="startIcon" class="oj-ux-ico-edit"></span>
+                        Edit
+                    </oj-button>
+                    
+                    <oj-button display="icons" chroming="borderless" on-oj-action="[[handleDelete]]">
+                        <span slot="startIcon" class="oj-ux-ico-trash"></span>
+                        Delete
+                    </oj-button>
+                </template>
+
+            </oj-table>
+        </div>
+
+        <div class="oj-flex-item oj-sm-12 oj-md-6" style="padding: 10px;">
+            <h3>Spend Summary</h3>
+            <oj-chart id="pieChart"
+                      type="pie"
+                      data="[[chartDataProvider]]"
+                      animation-on-display="auto"
+                      animation-on-data-change="auto"
+                      style="width:100%; height:350px;">
+                <template slot="itemTemplate" data-oj-as="item">
+                    <oj-chart-item value="[[item.data.value]]"
+                                   group-id="[[ [0] ]]"
+                                   series-id="[[item.data.series]]">
+                    </oj-chart-item>
+                </template>
+            </oj-chart>
+        </div>
+    </div>
+
+    <oj-dialog id="createDialog" dialog-title="Invoice Details" cancel-behavior="icon">
+        <div slot="body">
+            <div class="oj-form-layout">
+                <oj-input-text label-hint="Vendor Name" value="{{inputVendor}}"></oj-input-text>
+                <oj-input-number label-hint="Amount ($)" value="{{inputAmount}}"></oj-input-number>
+                <oj-input-text label-hint="Status (Paid/Pending/Rejected)" value="{{inputStatus}}"></oj-input-text>
+            </div>
+        </div>
+        <div slot="footer">
+            <oj-button on-oj-action="[[saveInvoice]]">Save</oj-button>
+            <oj-button on-oj-action="[[closeDialog]]">Cancel</oj-button>
+        </div>
+    </oj-dialog>
+</div>

@@ -1,0 +1,24 @@
+services:
+  # --- THE BACKEND ---
+  backend:
+    build: ./supplier-backend
+    container_name: oracle-backend
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+
+  # --- THE FRONTEND ---
+  frontend:
+    build: ./MySupplierPortal
+    container_name: oracle-frontend
+    ports:
+      - "8000:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

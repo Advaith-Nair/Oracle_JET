@@ -1,0 +1,5 @@
+com\advaith\supplier\InvoiceResource.class
+com\advaith\supplier\RestApplication.class
+com\advaith\supplier\package-info.class
+com\advaith\supplier\Invoice.class
+com\advaith\supplier\CorsFilter.class
